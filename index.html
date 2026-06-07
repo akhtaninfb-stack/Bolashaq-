@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="kk" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қарағанды «Bolashaq» жоғарғы колледжі | ИНФБ-24-1</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        discord: {
+                            darkest: '#1e1f22',   // Сол жақтағы ең шеткі сервер бары
+                            darker: '#2b2d31',    // Каналдар тізімі мен мүшелер бары
+                            dark: '#313338',      // Басты чат фоны
+                            lightDark: '#383a40', // Енгізу өрістері мен батырмалар
+                            textNormal: '#dbdee1',// Стандартты ашық сұр мәтін
+                            textMuted: '#949ba4', // Күңгірт сұр мәтін
+                            blurple: '#5865f2',   // Discord көк-күлгін түсі
+                            blurpleHover: '#4752c4',
+                            green: '#23a55a',     // Онлайн күйі
+                            yellow: '#f0b232',    // Бос емес күйі
+                            red: '#f23f43'        // Мазаламаңыз күйі
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Discord стиліндегі арнайы айналдыру жолағы (Scrollbar) */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2b2d31;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a1b1e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #111214;
+        }
+        /* Каналдар арасындағы тегіс ауысу */
+        .channel-transition {
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        /* Анимациялар */
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; box-shadow: 0 0 15px rgba(88, 101, 242, 0.4); }
+            50% { opacity: 1; box-shadow: 0 0 25px rgba(88, 101, 242, 0.7); }
+        }
+        .glow-active {
+            animation: pulse-glow 3s infinite;
+        }
+    </style>
+</head>
+<body class="bg-discord-darkest text-discord-textNormal font-sans h-full overflow-hidden flex flex-col select-none">
+
+    <!-- Толық экранды контейнер -->
+    <div class="flex flex-row h-full w-full overflow-hidden">
+        
+        <!-- ================= СЕРВЕРЛЕР ЖОЛАҒЫ (БАРЫ) ================= -->
+        <aside class="w-[72px] bg-discord-darkest flex flex-col items-center py-3 gap-2 flex-shrink-0 z-20">
+            <!-- Колледж серверінің белгішесі -->
+            <div class="relative group cursor-pointer" onclick="switchChannel('general-info'); playSound('join');">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 bg-white rounded-r-full transition-all duration-300 origin-left scale-0 group-hover:scale-100" id="server-pill-1"></div>
+                <div class="w-12 h-12 rounded-3xl bg-discord-blurple hover:rounded-2xl transition-all duration-300 flex items-center justify-center overflow-hidden text-white font-bold text-xl hover:bg-discord-blurpleHover" title="«Bolashaq» жоғарғы колледжі">
+                    <span class="text-xs tracking-tight">BVK</span>
+                </div>
+                <span class="absolute left-20 top-1/2 -translate-y-1/2 bg-discord-darkest text-discord-textNormal text-xs font-semibold px-3 py-1.5 rounded shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50">
+                    «Bolashaq» жоғарғы колледжі
+                </span>
+            </div>
+            
+            <hr class="w-8 border-t border-[#35363c] my-1">
+            
+            <!-- ИНФБ-24-1 тобының белгішесі -->
+            <div class="relative group cursor-pointer" onclick="switchChannel('group-list'); playSound('click');">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-white rounded-r-full transition-all duration-300 origin-left scale-100" id="server-pill-2"></div>
+                <div class="w-12 h-12 rounded-2xl bg-[#313338] hover:rounded-2xl transition-all duration-300 flex items-center justify-center overflow-hidden border border-discord-blurple shadow-md" title="ИНФБ-24-1">
+                    <span class="text-xs font-bold text-discord-blurple">ИНФБ</span>
+                </div>
+                <!-- Хабарлама белгісі (11 адамдық топ) -->
+                <span class="absolute -top-1 -right-1 bg-discord-red text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-discord-darkest animate-bounce">
+                    11
+                </span>
+                <span class="absolute left-20 top-1/2 -translate-y-1/2 bg-discord-darkest text-discord-textNormal text-xs font-semibold px-3 py-1.5 rounded shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50">
+                    ИНФБ-24-1 тобы
+                </span>
+            </div>
+
+            <!-- Құпия әуен батырмасы -->
+            <div class="mt-auto relative group cursor-pointer" onclick="playSecretMelody();">
+                <div class="w-12 h-12 rounded-3xl bg-discord-lightDark hover:rounded-2xl hover:bg-discord-green transition-all duration-300 flex items-center justify-center text-[#23a55a] hover:text-white">
+                    <i class="fa-solid fa-music text-lg"></i>
+                </div>
+                <span class="absolute left-20 top-1/2 -translate-y-1/2 bg-discord-darkest text-discord-textNormal text-xs font-semibold px-3 py-1.5 rounded shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50">
+                    Әуен ойнату (Сырлы батырма)
+                </span>
+            </div>
+            
+            <!-- Көмек батырмасы -->
+            <div class="relative group cursor-pointer mt-2" onclick="showHelpModal();">
+                <div class="w-12 h-12 rounded-3xl bg-discord-lightDark hover:rounded-2xl hover:bg-[#a43ff2] transition-all duration-300 flex items-center justify-center text-discord-textNormal">
+                    <i class="fa-solid fa-question text-lg"></i>
+                </div>
+                <span class="absolute left-20 top-1/2 -translate-y-1/2 bg-discord-darkest text-discord-textNormal text-xs font-semibold px-3 py-1.5 rounded shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none z-50">
+                    Көмек & Нұсқаулық
+                </span>
+            </div>
+        </aside>
+
+        <!-- ================= КАНАЛДАР МЕН САНАТТАР (САЙДБАР) ================= -->
+        <aside class="w-60 bg-discord-darker flex flex-col flex-shrink-0 z-10 select-none">
+            <!-- Сервер тақырыбы -->
+            <div class="h-12 border-b border-[#202225] flex items-center justify-between px-4 font-semibold text-white shadow-sm cursor-pointer hover:bg-discord-lightDark transition-colors duration-150" onclick="toggleServerInfoMenu();">
+                <span class="truncate text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-discord-blurple"></i> 
+                    Bolashaq жоғарғы колледжі
+                </span>
+                <i class="fa-solid fa-chevron-down text-xs text-discord-textMuted"></i>
+            </div>
+            
+            <!-- Каналдардың интерактивті тізімі -->
+            <div class="flex-1 overflow-y-auto px-2 py-3 space-y-4 text-discord-textMuted" id="channels-list">
+                
+                <!-- Хабарламалар санаты -->
+                <div>
+                    <div class="flex items-center justify-between px-1 text-xs font-bold uppercase tracking-wider text-discord-textMuted hover:text-discord-textNormal cursor-pointer mb-1">
+                        <span>📢 Хабарламалар</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <button onclick="switchChannel('news')" id="chan-news" class="w-full flex items-center justify-between px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-hashtag text-base text-[#80848e]"></i>
+                                <span>жаңалықтар</span>
+                            </span>
+                        </button>
+                        <button onclick="switchChannel('achievements')" id="chan-achievements" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-bullhorn text-sm text-[#80848e]"></i>
+                            <span>🏆-жетістіктер</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Колледж туралы санат -->
+                <div>
+                    <div class="flex items-center justify-between px-1 text-xs font-bold uppercase tracking-wider text-discord-textMuted hover:text-discord-textNormal cursor-pointer mb-1">
+                        <span>🏫 Колледж туралы</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <button onclick="switchChannel('general-info')" id="chan-general-info" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-hashtag text-base text-[#80848e]"></i>
+                            <span>жалпы-мәлімет</span>
+                        </button>
+                        <button onclick="switchChannel('mission')" id="chan-mission" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-hashtag text-base text-[#80848e]"></i>
+                            <span>миссия-пайым</span>
+                        </button>
+                        <button onclick="switchChannel('specialties')" id="chan-specialties" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-hashtag text-base text-[#80848e]"></i>
+                            <span>мамандықтар</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Сабақ бөлмелері (ЖАҢА САНАТ) -->
+                <div>
+                    <div class="flex items-center justify-between px-1 text-xs font-bold uppercase tracking-wider text-discord-textMuted hover:text-discord-textNormal cursor-pointer mb-1">
+                        <span>📚 Сабақ бөлмелері</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <button onclick="switchChannel('psychology')" id="chan-psychology" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-book-open text-sm text-[#80848e]"></i>
+                            <span>🧠-психология</span>
+                        </button>
+                        <button onclick="switchChannel('philosophy')" id="chan-philosophy" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-brain text-sm text-[#80848e]"></i>
+                            <span>💭-философия</span>
+                        </button>
+                        <button onclick="switchChannel('pedagogy')" id="chan-pedagogy" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-chalkboard-user text-sm text-[#80848e]"></i>
+                            <span>🏫-педагогика</span>
+                        </button>
+                        <button onclick="switchChannel('web-lesson')" id="chan-web-lesson" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-globe text-sm text-[#80848e]"></i>
+                            <span>🌐-web-әзірлеу</span>
+                        </button>
+                        <button onclick="switchChannel('python-lesson')" id="chan-python-lesson" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-brands fa-python text-sm text-[#80848e]"></i>
+                            <span>🐍-python-сабағы</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Топ пен Студенттер бөлмесі -->
+                <div>
+                    <div class="flex items-center justify-between px-1 text-xs font-bold uppercase tracking-wider text-discord-textMuted hover:text-discord-textNormal cursor-pointer mb-1">
+                        <span>👥 Топтық арналар</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <button onclick="switchChannel('group-list')" id="chan-group-list" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left active-channel font-semibold text-white bg-discord-lightDark">
+                            <i class="fa-solid fa-hashtag text-base text-[#80848e]"></i>
+                            <span class="truncate">💻-инфб-24-1-тобы</span>
+                        </button>
+                        <button onclick="switchChannel('interactive-chat')" id="chan-interactive-chat" class="w-full flex items-center justify-between px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-message text-sm text-[#80848e]"></i>
+                                <span>💬-чат-бөлмесі</span>
+                            </span>
+                            <span class="bg-discord-blurple text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold animate-pulse">Белсенді</span>
+                        </button>
+                        <button onclick="switchChannel('session-room')" id="chan-session-room" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-receipt text-sm text-yellow-500 animate-pulse"></i>
+                            <span class="text-white">📝-сессия-комнатасы</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Байланыс -->
+                <div>
+                    <div class="flex items-center justify-between px-1 text-xs font-bold uppercase tracking-wider text-discord-textMuted hover:text-discord-textNormal cursor-pointer mb-1">
+                        <span>📍 Кері байланыс</span>
+                    </div>
+                    <div class="space-y-0.5">
+                        <button onclick="switchChannel('contacts')" id="chan-contacts" class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm hover:bg-[#35373c] hover:text-discord-textNormal channel-transition text-left">
+                            <i class="fa-solid fa-location-dot text-sm text-[#80848e]"></i>
+                            <span>мекенжай-карта</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Пайдаланушы төменгі панелі -->
+            <div class="h-[52px] bg-[#232428] flex items-center justify-between px-2 py-1 flex-shrink-0">
+                <div class="flex items-center gap-2 cursor-pointer hover:bg-discord-lightDark p-1 rounded-md transition-colors duration-150 flex-1 min-w-0" onclick="showSelfUserProfile()">
+                    <div class="relative w-8 h-8 rounded-full bg-discord-blurple flex items-center justify-center font-bold text-white text-xs select-none">
+                        ҚОНАҚ
+                        <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-discord-green border-2 border-[#232428] rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                        <span class="text-xs font-semibold text-white truncate">Қонақ (Студент)</span>
+                        <span class="text-[10px] text-discord-textMuted truncate">#0007 (Online)</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-0.5 text-discord-textMuted">
+                    <button class="w-8 h-8 rounded hover:bg-discord-lightDark hover:text-white flex items-center justify-center transition-colors" title="Дыбысты өшіру" onclick="toggleMute();" id="mute-btn">
+                        <i class="fa-solid fa-microphone text-xs"></i>
+                    </button>
+                    <button class="w-8 h-8 rounded hover:bg-discord-lightDark hover:text-white flex items-center justify-center transition-colors" title="Құлаққапты өшіру" onclick="toggleDeafen();" id="deafen-btn">
+                        <i class="fa-solid fa-headphones text-xs"></i>
+                    </button>
+                    <button class="w-8 h-8 rounded hover:bg-discord-lightDark hover:text-white flex items-center justify-center transition-colors" title="Параметрлер" onclick="showHelpModal();">
+                        <i class="fa-solid fa-gear text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= ОРТАҢҒЫ НЕГІЗГІ БӨЛІМ (МӘЛІМЕТТЕР МЕН ЧАТ) ================= -->
+        <main class="flex-1 bg-discord-dark flex flex-col min-w-0 relative z-0">
+            
+            <!-- Басты жоғарғы панель -->
+            <header class="h-12 border-b border-[#202225] flex items-center justify-between px-4 flex-shrink-0 z-10 shadow-sm">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-hashtag text-lg text-discord-textMuted" id="header-icon"></i>
+                    <span class="font-bold text-white text-sm" id="header-title">💻-инфб-24-1-тобы</span>
+                    <span class="text-discord-textMuted px-2 hidden sm:inline">|</span>
+                    <span class="text-xs text-discord-textMuted truncate hidden sm:inline" id="header-desc">ИНФБ-24-1 тобының студенттерінің тізімі</span>
+                </div>
+                <!-- Оң жақ панель: Тек іздеу жолағы қалды (Сұралған 4 батырма сәтті өшірілді) -->
+                <div class="flex items-center gap-4 text-discord-textMuted text-sm">
+                    <div class="relative bg-discord-darkest rounded px-2 py-0.5 flex items-center text-xs w-36 sm:w-52">
+                        <input type="text" placeholder="Іздеу..." class="bg-transparent border-none outline-none text-white w-full pr-4 text-xs" oninput="searchFilter(this.value)">
+                        <i class="fa-solid fa-magnifying-glass absolute right-2 text-[10px]"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Динамикалық мазмұн аймағы -->
+            <div class="flex-1 overflow-y-auto p-4" id="content-viewport">
+                
+                <!-- 1-БӨЛІМ: СТУДЕНТТЕР ТІЗІМІ (БАСТЫ БЕТ) -->
+                <div id="view-group-list" class="space-y-6">
+                    <div class="rounded-xl overflow-hidden relative shadow-2xl border border-[#42444a] bg-gradient-to-r from-indigo-900 to-[#1f2125] p-6 text-white">
+                        <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none p-4 select-none">
+                            <i class="fa-solid fa-laptop-code text-[140px]"></i>
+                        </div>
+                        <div class="max-w-2xl">
+                            <span class="bg-discord-blurple text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Топ Визиткасы</span>
+                            <h1 class="text-3xl font-extrabold mt-3 tracking-tight">ИНФБ-24-1 Тобы</h1>
+                            <p class="text-discord-textNormal text-sm mt-2 leading-relaxed">
+                                «Бағдарламалық қамтамасыз ету» мамандығының 2024 жылғы үздік, белсенді, өнерлі және инновациялық жобаларға құштар 11 қыздар мен жігіттер тобы.
+                            </p>
+                            <div class="flex flex-wrap gap-4 mt-4 text-xs">
+                                <span class="bg-black/30 px-3 py-1.5 rounded-md flex items-center gap-1.5 border border-white/10">
+                                    <i class="fa-solid fa-users text-discord-blurple"></i> 11 Студент
+                                </span>
+                                <span class="bg-black/30 px-3 py-1.5 rounded-md flex items-center gap-1.5 border border-white/10">
+                                    <i class="fa-solid fa-user-tie text-emerald-400"></i> Жетекшісі: Жадыра Есімқызы
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between border-b border-[#3f4147] pb-3">
+                        <h2 class="text-lg font-semibold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-address-book text-discord-blurple"></i> Топ белсенділері (11 студент)
+                        </h2>
+                        <span class="text-xs text-discord-textMuted">Студенттің профилін ашу үшін үстінен басыңыз</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="students-grid">
+                        <!-- Студенттер карталары JS арқылы осы жерге салынады -->
+                    </div>
+                </div>
+
+                <!-- 2-БӨЛІМ: ЖАЛПЫ КОЛЛЕДЖ ТУРАЛЫ АҚПАРАТ -->
+                <div id="view-general-info" class="hidden space-y-6">
+                    <div class="rounded-xl overflow-hidden relative shadow-2xl bg-[#202225] border border-[#3c3f44]">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="Bolashaq College" class="w-full h-48 object-cover opacity-50 select-none pointer-events-none">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#202225] to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h2 class="text-3xl font-extrabold text-white tracking-tight">Қарағанды «Bolashaq» жоғарғы колледжі</h2>
+                            <p class="text-discord-textNormal text-sm mt-1">Терең білім, заманауи дағдылар, жарқын болашақ!</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-[#2b2d31] p-4 rounded-lg border border-[#3f4147]">
+                            <div class="w-10 h-10 bg-discord-blurple/20 text-discord-blurple rounded-lg flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <h3 class="text-white font-semibold text-sm">Құрылған жылы</h3>
+                            <p class="text-discord-textMuted text-xs mt-1">Колледж 2000 жылы өз қызметін бастады. 2018 жылы «Жоғары Колледж» мәртебесі берілді.</p>
+                        </div>
+                        <div class="bg-[#2b2d31] p-4 rounded-lg border border-[#3f4147]">
+                            <div class="w-10 h-10 bg-emerald-500/20 text-[#23a55a] rounded-lg flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid fa-users-viewfinder"></i>
+                            </div>
+                            <h3 class="text-white font-semibold text-sm">Білім деңгейі</h3>
+                            <p class="text-discord-textMuted text-xs mt-1">Кәсіби, техникалық және педагогикалық бағыттар бойынша Қазақстанның озық колледждерінің қатарында.</p>
+                        </div>
+                        <div class="bg-[#2b2d31] p-4 rounded-lg border border-[#3f4147]">
+                            <div class="w-10 h-10 bg-amber-500/20 text-[#f0b232] rounded-lg flex items-center justify-center text-lg mb-3">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <h3 class="text-white font-semibold text-sm">Үздік Нәтижелер</h3>
+                            <p class="text-discord-textMuted text-xs mt-1">Қарағанды өңірі мен елімізде беделді, жұмыс берушілермен тығыз байланыс орнатқан білім ордасы.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-БӨЛІМ: МИССИЯ МЕН ПАЙЫМ -->
+                <div id="view-mission" class="hidden space-y-6">
+                    <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147]">
+                        <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2 text-indigo-400">
+                            <i class="fa-solid fa-compass"></i> Колледж Миссиясы
+                        </h2>
+                        <p class="text-discord-textNormal text-sm leading-relaxed">
+                            Еңбек нарығында бәсекеге қабілетті, рухани-адамгершілік қасиеттері қалыптасқан, өзін-өзі дамытуға дайын білікті мамандар даярлау.
+                        </p>
+                    </div>
+
+                    <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147]">
+                        <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2 text-emerald-400">
+                            <i class="fa-solid fa-eye"></i> Пайымымыз
+                        </h2>
+                        <p class="text-discord-textNormal text-sm leading-relaxed">
+                            Озық инновациялық технологияларға негізделген тәжірибелік орта қалыптастыру, студенттердің өсуіне толық жағдай жасау.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4-БӨЛІМ: МАМАНДЫҚТАР -->
+                <div id="view-specialties" class="hidden space-y-6">
+                    <div class="border-b border-zinc-700 pb-2">
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-discord-blurple"></i> Білім беру мамандықтары
+                        </h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-[#2b2d31] p-5 rounded-lg border border-[#3f4147]">
+                            <h3 class="text-white font-bold text-base">Бағдарламалық қамтамасыз ету (БҚ)</h3>
+                            <p class="text-discord-textMuted text-xs mt-2">
+                                IT бағытындағы ең заманауи мамандық. ИНФБ-24-1 тобы осы саланың қыр-сырын үйренуде.
+                            </p>
+                        </div>
+                        <div class="bg-[#2b2d31] p-5 rounded-lg border border-[#3f4147]">
+                            <h3 class="text-white font-bold text-base">Бастауыш білім беру және информатика</h3>
+                            <p class="text-discord-textMuted text-xs mt-2">
+                                Болашақ мектеп ұстаздары мен жаңа технологиялар тәлімгерлерін оқыту.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-БӨЛІМ: ПСИХОЛОГИЯ САБАҚ БӨЛМЕСІ (ЖАҢА) -->
+                <div id="view-psychology" class="hidden space-y-6">
+                    <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147]">
+                        <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2 text-indigo-400">
+                            <i class="fa-solid fa-book-open"></i> 🧠 Психология бөлмесі
+                        </h2>
+                        <p class="text-discord-textNormal text-sm leading-relaxed">
+                            Бұл бөлмеде тұлғалық психология, қарым-қатынас мәдениеті, стресспен жұмыс жасау және ұжымдық ауызбіршілікті нығайту бойынша маңызды дәрістер мен практикалық кеңестер беріледі.
+                        </p>
+                        <div class="mt-4 p-4 bg-discord-dark rounded-md border border-zinc-800">
+                            <h4 class="text-white font-semibold text-xs mb-1">Тақырыптық конспект:</h4>
+                            <ul class="list-disc pl-5 text-xs text-discord-textMuted space-y-1">
+                                <li>Психикалық процестердің дамуы.</li>
+                                <li>Тұлғаның өзін-өзі бағалауы.</li>
+                                <li>Топтық қарым-қатынас теориясы.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6-БӨЛІМ: ФИЛОСОФИЯ САБАҚ БӨЛМЕСІ (ЖАҢА) -->
+                <div id="view-philosophy" class="hidden space-y-6">
+                    <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147]">
+                        <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2 text-cyan-400">
+                            <i class="fa-solid fa-brain"></i> 💭 Философия бөлмесі
+                        </h2>
+                        <p class="text-discord-textNormal text-sm leading-relaxed">
+                            Философия — дүниеге көзқарас пен ойлау логикасын дамытуға арналған ғылым. Адамзат тарихындағы ұлы ойшылдардың идеялары мен пайымдары осы бөлмеде талқыланады.
+                        </p>
+                        <div class="mt-4 p-4 bg-discord-dark rounded-md border border-zinc-800">
+                            <h4 class="text-white font-semibold text-xs mb-1">Талқылау тақырыптары:</h4>
+                            <p class="text-xs text-discord-textMuted italic">
+                                "Мен ойлаймын, демек өмір сүремін" — Рене Декарт. Дүниетаным және оның тарихи формалары.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7-БӨЛІМ: ПЕДАГОГИКА САБАҚ БӨЛМЕСІ (ЖАҢА) -->
+                <div id="view-pedagogy" class="hidden space-y-6">
+                    <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147]">
+                        <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2 text-emerald-400">
+                            <i class="fa-solid fa-chalkboard-user"></i> 🏫 Педагогика бөлмесі
+                        </h2>
+                        <p class="text-discord-textNormal text-sm leading-relaxed">
+                            Тәрбие мен білім беру теориясы, оқытудың заманауи әдістемелері, дидактика принциптері мен инновациялық технологиялар оқу жоспарының басты бағыттары болып табылады.
+                        </p>
+                        <div class="mt-4 p-4 bg-discord-dark rounded-md border border-zinc-800">
+                            <h4 class="text-white font-semibold text-xs mb-1">Мұғалімнің міндеттері:</h4>
+                            <ul class="list-disc pl-5 text-xs text-discord-textMuted space-y-1">
+                                <li>Оқытудың интерактивті әдістерін меңгеру.</li>
+                                <li>Әр оқушыға жеке тұлғалық тұрғыдан келу.</li>
+                                <li>Оқу үрдісіне АКТ технологияларын тиімді пайдалану.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8-БӨЛІМ: WEB САБАҚ БӨЛМЕСІ (ЖАҢА) -->
+                <div id="view-web-lesson" class="hidden space-y-6">
+                    <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147]">
+                        <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2 text-blue-400">
+                            <i class="fa-solid fa-globe"></i> 🌐 Web-әзірлеу бөлмесі
+                        </h2>
+                        <p class="text-discord-textNormal text-sm leading-relaxed">
+                            Frontend & Backend әлемдерінің басты практикалық арнасы. HTML, CSS, JavaScript және қазіргі заманғы заманауи фреймворктер (Tailwind, React) бойынша білімімізді осы жерде шыңдаймыз.
+                        </p>
+                        <div class="mt-4 p-4 bg-discord-dark rounded-md border border-zinc-800 font-mono text-xs text-emerald-400">
+                            &lt;div class="flex justify-center"&gt;<br>
+                            &nbsp;&nbsp;&lt;h1&gt;Сәлем, ИНФБ-24-1!&lt;/h1&gt;<br>
+                            &lt;/div&gt;
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9-БӨЛІМ: PYTHON САБАҚ БӨЛМЕСІ (ЖАҢА) -->
+                <div id="view-python-lesson" class="hidden space-y-6">
+                    <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147]">
+                        <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2 text-yellow-400">
+                            <i class="fa-brands fa-python"></i> 🐍 Python сабақ бөлмесі
+                        </h2>
+                        <p class="text-discord-textNormal text-sm leading-relaxed">
+                            Оңай әрі қуатты бағдарламалау тілінің негіздері, алгоритмдер, Django веб-әзірлеу және деректерді талдау кітапханалары (Pandas, NumPy) оқытылады.
+                        </p>
+                        <div class="mt-4 p-4 bg-discord-dark rounded-md border border-zinc-800 font-mono text-xs text-blue-400">
+                            def infb_greeting():<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;print("Python - ИНФБ-24-1 тобы үшін оңай әрі қызықты!")
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10-БӨЛІМ: ИНТЕРАКТИВТІ ЧАТ (💬-чат-бөлмесі) -->
+                <div id="view-interactive-chat" class="hidden h-full flex flex-col min-h-0 bg-[#313338] -m-4 relative overflow-hidden">
+                    <div class="p-6 border-b border-zinc-800 flex items-start gap-4 bg-gradient-to-r from-zinc-900/50 to-transparent flex-shrink-0">
+                        <div class="w-16 h-16 bg-discord-blurple text-white rounded-full flex items-center justify-center text-3xl font-extrabold select-none shadow-xl">
+                            #
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-black text-white"># 💬-чат-бөлмесі</h2>
+                            <p class="text-discord-textMuted text-sm mt-1">
+                                Бұл — ИНФБ-24-1 тобының виртуалды чат бөлмесі. Сіз жазған хабарламаларға топ студенттері өз мінезі мен рөлдеріне сай жауап береді.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Чат хабарламалары (Скролл аймағы) -->
+                    <div class="flex-1 overflow-y-auto p-4 space-y-4" id="chat-messages-box">
+                        <!-- Бастапқы хабарламалар -->
+                        <div class="flex items-start gap-4 hover:bg-[#2e3035] p-1.5 rounded transition-colors group">
+                            <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold select-none flex-shrink-0 cursor-pointer" onclick="showProfileByName('Өсерали Дана')">
+                                ӨД
+                            </div>
+                            <div>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-white font-semibold text-sm hover:underline cursor-pointer" onclick="showProfileByName('Өсерали Дана')">Өсерали Дана</span>
+                                    <span class="bg-discord-blurple text-[9px] font-bold text-white px-1 py-0.2 rounded uppercase">Лидер</span>
+                                    <span class="text-[10px] text-discord-textMuted">Бүгін, 09:15</span>
+                                </div>
+                                <p class="text-sm mt-1 text-[#dbdee1] leading-relaxed">
+                                    Қайырлы күн, қыздар мен жігіттер! ИНФБ-24-1 тобының чатына қош келдіңіздер! Практикалық тапсырмаларды уақытылы орындаймыз ба? 🙋‍♀️
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 hover:bg-[#2e3035] p-1.5 rounded transition-colors group">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold select-none flex-shrink-0 cursor-pointer" onclick="showProfileByName('Асқарова Айым')">
+                                АА
+                            </div>
+                            <div>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-white font-semibold text-sm hover:underline cursor-pointer" onclick="showProfileByName('Асқарова Айым')">Асқарова Айым</span>
+                                    <span class="bg-emerald-600 text-[9px] font-bold text-white px-1 py-0.2 rounded uppercase">Зам. Лидер</span>
+                                    <span class="text-[10px] text-discord-textMuted">Бүгін, 09:18</span>
+                                </div>
+                                <p class="text-sm mt-1 text-[#dbdee1] leading-relaxed">
+                                    Сәлем бәріне! Дана дұрыс айтады, сессия жақындап қалды. Сабақтарға белсенді қатысайық! 📚
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Жазу индикаторы -->
+                    <div id="chat-typing-indicator" class="px-6 py-2 text-xs text-discord-textMuted italic hidden flex items-center gap-2">
+                        <div class="flex space-x-1 items-center">
+                            <div class="w-1.5 h-1.5 bg-discord-textMuted rounded-full animate-bounce" style="animation-delay: 0ms"></div>
+                            <div class="w-1.5 h-1.5 bg-discord-textMuted rounded-full animate-bounce" style="animation-delay: 150ms"></div>
+                            <div class="w-1.5 h-1.5 bg-discord-textMuted rounded-full animate-bounce" style="animation-delay: 300ms"></div>
+                        </div>
+                        <span id="typing-indicator-text">Студент жазып жатыр...</span>
+                    </div>
+
+                    <!-- Енгізу аймағы -->
+                    <div class="p-4 bg-discord-dark flex-shrink-0">
+                        <form onsubmit="handleSendMessage(event)" class="bg-discord-lightDark rounded-lg px-4 py-2.5 flex items-center gap-3">
+                            <button type="button" class="text-discord-textMuted hover:text-white transition-colors" onclick="playSound('click');">
+                                <i class="fa-solid fa-circle-plus text-lg"></i>
+                            </button>
+                            <input type="text" id="chat-input" placeholder="Жазу: # 💬-чат-бөлмесі" class="bg-transparent border-none outline-none text-white w-full text-sm placeholder-discord-textMuted">
+                            <div class="flex items-center gap-3 text-discord-textMuted">
+                                <button type="button" class="hover:text-white" onclick="insertEmoji('😊')"><i class="fa-solid fa-face-smile"></i></button>
+                                <button type="submit" class="bg-discord-blurple hover:bg-discord-blurpleHover text-white px-3 py-1 rounded text-xs font-semibold flex items-center gap-1">
+                                    Жіберу <i class="fa-solid fa-paper-plane text-[9px]"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 11-БӨЛІМ: СЕССИЯ БӨЛМЕСІ (ЖАҢА) -->
+                <div id="view-session-room" class="hidden space-y-6">
+                    <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147]">
+                        <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2 text-red-400">
+                            <i class="fa-solid fa-receipt"></i> 📝 Сессия комнатасы
+                        </h2>
+                        <p class="text-discord-textNormal text-sm leading-relaxed">
+                            Осы арнада емтихандар, сынақтар мен қорытынды бақылаулардың кестесі және қойылатын талаптары орналасады. Барлық студенттерге сәттілік тілейміз!
+                        </p>
+                        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-discord-dark rounded border border-zinc-800">
+                                <h4 class="text-white font-semibold text-xs mb-1">Сынақ кезеңдері:</h4>
+                                <ul class="list-disc pl-5 text-xs text-discord-textMuted space-y-1">
+                                    <li>Аралық бақылау 1 & 2</li>
+                                    <li>Өзіндік жұмыстарды (ӨЖС) қорғау</li>
+                                    <li>Емтихандар (Тест немесе практикалық жұмыс)</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-discord-dark rounded border border-zinc-800">
+                                <h4 class="text-white font-semibold text-xs mb-1">Пайдалы сілтемелер:</h4>
+                                <ul class="list-disc pl-5 text-xs text-discord-textMuted space-y-1">
+                                    <li>Электронды журнал - Platonus</li>
+                                    <li>Сабақ кестесі порталы</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12-БӨЛІМ: ЖЕТІСТІКТЕР -->
+                <div id="view-achievements" class="hidden space-y-6">
+                    <div class="border-b border-zinc-700 pb-2">
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-amber-400"></i> Жетістіктер мен Марапаттар
+                        </h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-[#2b2d31] p-5 rounded-lg border border-[#3f4147] flex gap-4">
+                            <div class="text-3xl text-amber-400 p-2"><i class="fa-solid fa-medal animate-bounce"></i></div>
+                            <div>
+                                <h3 class="text-white font-bold text-sm">Облыстық олимпиада жеңімпаздары</h3>
+                                <p class="text-discord-textMuted text-xs mt-1">
+                                    Колледж студенттері жыл сайын IT-жобалар жарысында және облыстық деңгейдегі ғылыми сайыстарда жүлделі орындарға ие болып келеді.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13-БӨЛІМ: ЖАҢАЛЫҚТАР -->
+                <div id="view-news" class="hidden space-y-6">
+                    <div class="border-b border-zinc-700 pb-2">
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-newspaper text-discord-blurple"></i> Соңғы жаңалықтар
+                        </h2>
+                    </div>
+
+                    <div class="bg-[#2b2d31] p-5 rounded-lg border border-[#3f4147]">
+                        <span class="text-[10px] bg-discord-blurple text-white font-bold px-2 py-0.5 rounded uppercase">Жарнама</span>
+                        <h3 class="text-white font-bold text-sm mt-2">Колледжімізде жаңа IT зертхана ашылды!</h3>
+                        <p class="text-discord-textMuted text-xs mt-2">
+                            Жаңа заманауи компьютерлер мен оқу құралдары орнатылды. Студенттердің практикалық білімдерін тереңдету мақсатында жаңа жұмыс орны дайын.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 14-БӨЛІМ: БАЙЛАНЫС ПЕН КАРТА -->
+                <div id="view-contacts" class="hidden space-y-6">
+                    <div class="border-b border-zinc-700 pb-2">
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-rose-500"></i> Байланыс ақпараты
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147] space-y-3">
+                            <h3 class="text-white font-bold text-sm"><i class="fa-solid fa-circle-phone text-discord-blurple mr-1"></i> Контактілер:</h3>
+                            <div class="text-xs text-discord-textNormal space-y-2">
+                                <p><strong>Мекенжай:</strong> Қарағанды қаласы, Сәбит Мұқанов көшесі, 30</p>
+                                <p><strong>Телефондар:</strong> +7 (7212) 33-90-39</p>
+                                <p><strong>Email:</strong> kkao_bolashak@mail.ru</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#2b2d31] p-6 rounded-lg border border-[#3f4147] flex flex-col justify-center">
+                            <div class="h-32 rounded bg-discord-dark border border-zinc-800 flex flex-col items-center justify-center relative overflow-hidden">
+                                <i class="fa-solid fa-location-pin text-rose-500 text-3xl animate-bounce"></i>
+                                <span class="text-white font-bold text-xs mt-2">Мұқанов көшесі, 30</span>
+                                <span class="text-[10px] text-discord-textMuted">«Bolashaq» жоғарғы колледжі</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- ================= ОҢ ЖАҚТЫ СТУДЕНТТЕР МЕН ОҚЫТУШЫЛАР ТІЗІМІ ================= -->
+        <aside class="w-60 bg-discord-darker flex flex-col flex-shrink-0 border-l border-[#202225] hidden md:flex select-none">
+            <div class="h-12 border-b border-[#202225] flex items-center px-4 justify-between text-xs font-bold uppercase tracking-wider text-discord-textMuted">
+                <span>Мүшелер — 13</span>
+                <i class="fa-solid fa-circle-info text-sm"></i>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto px-2 py-3 space-y-4">
+                
+                <!-- Оқытушылар санаты -->
+                <div>
+                    <h3 class="px-2 text-[11px] font-bold uppercase tracking-widest text-[#a43ff2]">Оқытушылар — 2</h3>
+                    <div class="space-y-1 mt-1">
+                        <div class="flex items-center gap-2 p-1.5 rounded hover:bg-discord-lightDark cursor-pointer group" onclick="showMentorProfile('Жадыра Есімқызы', 'Топ Жетекшісі')">
+                            <div class="relative w-8 h-8 rounded-full bg-gradient-to-tr from-[#a43ff2] to-pink-500 flex items-center justify-center font-bold text-white text-xs flex-shrink-0">
+                                ЖЕ
+                                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-discord-green border-2 border-discord-darker rounded-full"></div>
+                            </div>
+                            <div class="flex flex-col min-w-0">
+                                <span class="text-xs font-semibold text-[#a43ff2] truncate group-hover:text-white">Жадыра Есімқызы</span>
+                                <span class="text-[9px] text-discord-textMuted truncate">Топ Жетекшісі</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 p-1.5 rounded hover:bg-discord-lightDark cursor-pointer group" onclick="showMentorProfile('Есембаев', 'Арнайы пәндер оқытушысы')">
+                            <div class="relative w-8 h-8 rounded-full bg-indigo-900 flex items-center justify-center font-bold text-white text-xs flex-shrink-0">
+                                ЕС
+                                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-discord-green border-2 border-discord-darker rounded-full"></div>
+                            </div>
+                            <div class="flex flex-col min-w-0">
+                                <span class="text-xs font-semibold text-rose-400 truncate group-hover:text-white">Есембаев</span>
+                                <span class="text-[9px] text-discord-textMuted truncate">Оқытушы</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Студенттер санаты -->
+                <div>
+                    <h3 class="px-2 text-[11px] font-bold uppercase tracking-widest text-discord-blurple">Студенттер — 11</h3>
+                    <div class="space-y-1 mt-1" id="members-list-container">
+                        <!-- Динамикалық тізім JS арқылы толтырылады -->
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- ================= МОДАЛЬДЫ ОҚИҒАЛАР МЕН ТЕРЕЗЕЛЕР ================= -->
+    
+    <!-- Студент Профилі Модальды Терезесі -->
+    <div id="profile-modal" class="fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50 hidden" onclick="closeModal(event)">
+        <div class="w-full max-w-[340px] bg-[#18191c] rounded-2xl overflow-hidden shadow-2xl border border-zinc-800 scale-95 transition-transform duration-200" id="modal-card" onclick="event.stopPropagation()">
+            <div class="h-16 w-full relative" id="modal-banner">
+                <button onclick="closeModal(null)" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-black/70 text-xs transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="px-4 pb-4 relative">
+                <div class="relative -mt-9 inline-block">
+                    <div class="w-20 h-20 rounded-full border-[6px] border-[#18191c] bg-discord-blurple flex items-center justify-center font-extrabold text-white text-2xl" id="modal-avatar">
+                        AB
+                    </div>
+                    <div class="absolute bottom-1 right-1 w-5 h-5 bg-discord-green border-[4px] border-[#18191c] rounded-full" id="modal-status-dot"></div>
+                </div>
+
+                <div class="absolute top-2 right-4 flex gap-1 bg-[#111214] p-1 rounded-md" id="modal-badges">
+                </div>
+
+                <div class="mt-2 bg-[#111214] p-3 rounded-lg space-y-3">
+                    <div>
+                        <h3 class="text-white font-bold text-base" id="modal-name">Өсерали Дана</h3>
+                        <p class="text-xs text-discord-textMuted" id="modal-tag">#infb-student</p>
+                    </div>
+
+                    <hr class="border-zinc-800">
+                    <div>
+                        <h4 class="text-[10px] font-bold text-white uppercase tracking-wider mb-1">Өзі туралы</h4>
+                        <p class="text-xs text-discord-textNormal leading-relaxed" id="modal-bio">
+                            ИНФБ-24-1 тобының студенті.
+                        </p>
+                    </div>
+
+                    <hr class="border-zinc-800">
+                    <div>
+                        <h4 class="text-[10px] font-bold text-white uppercase tracking-wider mb-1">Рөлі мен Дәрежесі</h4>
+                        <div class="flex flex-wrap gap-1 mt-1" id="modal-roles">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Көмек Нұсқаулығы Модальды Терезесі -->
+    <div id="help-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50 hidden" onclick="closeHelpModal()">
+        <div class="w-full max-w-md bg-discord-darker rounded-xl overflow-hidden shadow-2xl border border-[#3f4147] p-6 text-discord-textNormal" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-start border-b border-zinc-800 pb-3 mb-4">
+                <h3 class="text-white font-bold text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-discord-blurple"></i> Веб-сайт Нұсқаулығы
+                </h3>
+                <button onclick="closeHelpModal()" class="text-discord-textMuted hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs leading-relaxed">
+                <p>
+                    Бұл веб-сайт <strong>Қарағанды «Bolashaq» жоғарғы колледжінің</strong> ресми ақпараттары мен <strong>ИНФБ-24-1</strong> тобының студенттері мен оқытушыларының тізімін Discord стилінде көрсету үшін арнайы әзірленген.
+                </p>
+                <div class="bg-discord-dark p-3 rounded space-y-1.5">
+                    <h4 class="font-bold text-white">Негізгі бағыттар:</h4>
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Сабақ бөлмелері:</strong> Психология, Философия, Педагогика, Web және Python каналдары ашылды.</li>
+                        <li><strong>Емтихан бақылауы:</strong> Сессия комнатасынан оқу кезеңдерін бақылаңыз.</li>
+                        <li><strong>Интерактивті чат:</strong> 💬-чат-бөлмесі арқылы студенттерге хабарлама жіберіп көріңіз.</li>
+                    </ul>
+                </div>
+                <p class="text-[10px] text-discord-textMuted text-center mt-4">Bolashaq Жоғары Колледжі - 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Тост Хабарлама Жүйесі -->
+    <div id="sound-toast" class="fixed bottom-4 right-4 bg-discord-blurple/95 text-white text-xs py-2.5 px-4 rounded-lg shadow-xl z-50 flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-base"></i>
+        <span id="sound-toast-msg">Сәтті жаңартылды!</span>
+    </div>
+
+    <script>
+        // Жаңартылған 11 студенттің деректер қоры (ИНФБ-24-1)
+        const studentsDatabase = [
+            {
+                name: "Өсерали Дана",
+                initials: "ӨД",
+                role: "Лидер",
+                roleColor: "text-amber-400 border-amber-400/30 bg-amber-400/10",
+                roleLabel: "Leader / Starosta",
+                bannerColor: "from-amber-600 to-yellow-500",
+                avatarBg: "bg-amber-600",
+                status: "online",
+                statusText: "Сабақ бақылауда!",
+                bio: "ИНФБ-24-1 тобының көшбасшысы. Топтағы ұйымдастырушылық жұмыстарды басқарады. Ғылыми зерттеулерге әрі қоғамдық шараларға өте белсенді.",
+                badges: ["👑", "💻", "🎓"]
+            },
+            {
+                name: "Асқарова Айым",
+                initials: "АА",
+                role: "Зам. Лидер",
+                roleColor: "text-emerald-400 border-emerald-400/30 bg-emerald-400/10",
+                roleLabel: "Deputy Leader",
+                bannerColor: "from-emerald-600 to-teal-500",
+                avatarBg: "bg-emerald-600",
+                status: "online",
+                statusText: "Практикалық сабақтарды реттеуде",
+                bio: "Топ лидерінің орынбасары. Ұйымдастырушылық қабілеті жоғары. Студенттердің сабаққа қатысуын және белсенділігін қадағалайды.",
+                badges: ["🎨", "🛡️"]
+            },
+            {
+                name: "Нұрмағамбет Данагүл",
+                initials: "НД",
+                role: "Дизайнер",
+                roleColor: "text-pink-400 border-pink-400/30 bg-pink-400/10",
+                roleLabel: "Designer",
+                bannerColor: "from-pink-600 to-purple-600",
+                avatarBg: "bg-pink-600",
+                status: "online",
+                statusText: "Figma-да жаңа макеттер жасауда",
+                bio: "ИНФБ-24-1 тобының бас дизайнері. Заманауи интерфейстер мен креативті шешімдердің авторы. UI/UX бағытының хас шебері.",
+                badges: ["🎨", "🖌️"]
+            },
+            {
+                name: "Икрамбек Дидаргүл",
+                initials: "ИД",
+                role: "Бағдарламашы",
+                roleColor: "text-discord-blurple border-discord-blurple/30 bg-discord-blurple/10",
+                roleLabel: "Fullstack Developer",
+                bannerColor: "from-blue-700 to-indigo-900",
+                avatarBg: "bg-blue-600",
+                status: "online",
+                statusText: "Web-әзірлеуді меңгеруде",
+                bio: "Fullstack бағытына қызығушылығы зор. Front-end және Back-end технологияларындағы код өнімділігін тамаша үйлестіреді.",
+                badges: ["💻", "⚙️"]
+            },
+            {
+                name: "Рахимбекова Асель",
+                initials: "РА",
+                role: "Бекендші",
+                roleColor: "text-cyan-400 border-cyan-400/30 bg-cyan-400/10",
+                roleLabel: "Backend Developer",
+                bannerColor: "from-cyan-600 to-blue-600",
+                avatarBg: "bg-cyan-600",
+                status: "idle",
+                statusText: "Базалық сұраныстармен жұмыс",
+                bio: "Деректер қоры мен логикалық алгоритмдерді құруға шебер. Сервер мен қауіпсіздік жүйелерін терең зерттейді.",
+                badges: ["🗄️", "🔧"]
+            },
+            {
+                name: "Садыкова Назым",
+                initials: "СН",
+                role: "QA тестілеуші",
+                roleColor: "text-purple-400 border-purple-400/30 bg-purple-400/10",
+                roleLabel: "QA Engineer",
+                bannerColor: "from-purple-600 to-indigo-600",
+                avatarBg: "bg-purple-600",
+                status: "online",
+                statusText: "Бағдарламадағы қателерді жою",
+                bio: "Бағдарламалық қамтамасыз ету сапасын бақылайды. Тестілеу әдістерін, автотесттерді тиімді қолданады.",
+                badges: ["🛡️", "🔬"]
+            },
+            {
+                name: "Сағатова Алтынай",
+                initials: "СА",
+                role: "Аналитик",
+                roleColor: "text-teal-400 border-teal-400/30 bg-teal-400/10",
+                roleLabel: "Business Analyst",
+                bannerColor: "from-teal-700 to-zinc-800",
+                avatarBg: "bg-teal-600",
+                status: "online",
+                statusText: "Техникалық тапсырмалар дайын",
+                bio: "Жобалардың тиімділігін бағалайтын және техникалық құжаттарды сапалы жасайтын топ аналитигі.",
+                badges: ["📈", "📝"]
+            },
+            {
+                name: "Топыш Гүлсая",
+                initials: "ТГ",
+                role: "Деректер сарапшысы",
+                roleColor: "text-yellow-400 border-yellow-400/30 bg-yellow-400/10",
+                roleLabel: "Data Scientist",
+                bannerColor: "from-yellow-600 to-orange-600",
+                avatarBg: "bg-yellow-600",
+                status: "idle",
+                statusText: "Статистика және анализ",
+                bio: "Үлкен деректер ағынымен және машиналық оқыту алгоритмдерімен жұмыс жасайды.",
+                badges: ["📊", "🧠"]
+            },
+            {
+                name: "Тілеухан Айгерім",
+                initials: "ТА",
+                role: "Мобильді әзірлеуші",
+                roleColor: "text-rose-400 border-rose-400/30 bg-rose-400/10",
+                roleLabel: "Mobile Developer",
+                bannerColor: "from-rose-600 to-red-600",
+                avatarBg: "bg-rose-600",
+                status: "online",
+                statusText: "Flutter қосымшаларын жасауда",
+                bio: "Смартфондарға арналған жылдам әрі ыңғайлы қосымшаларды әзірлейді. Android/iOS жүйелерінің қыр-сырын біледі.",
+                badges: ["📱", "🍏"]
+            },
+            {
+                name: "Хайратханұлы Ахтан",
+                initials: "ХА",
+                role: "DevOps",
+                roleColor: "text-lime-400 border-lime-400/30 bg-lime-400/10",
+                roleLabel: "DevOps Engineer",
+                bannerColor: "from-lime-600 to-green-700",
+                avatarBg: "bg-lime-600",
+                status: "online",
+                statusText: "CI/CD жүйелерін теңшеу",
+                bio: "Жобаларды серверге орналастыру және бұлттық технологияларды (Docker, Kubernetes) баптау жұмыстарына жауапты.",
+                badges: ["🐳", "🛠️"]
+            },
+            {
+                name: "Құралқызы Аңсаған",
+                initials: "ҚА",
+                role: "Ойын әзірлеуші",
+                roleColor: "text-violet-400 border-violet-400/30 bg-violet-400/10",
+                roleLabel: "Game Developer",
+                bannerColor: "from-violet-600 to-indigo-800",
+                avatarBg: "bg-violet-600",
+                status: "dnd",
+                statusText: "Unity-де жаңа ойын деңгейі",
+                bio: "C# және Unity бағдарламаларының көмегімен қызықты 2D/3D компьютерлік және мобильді ойындарды жасаумен айналысады.",
+                badges: ["🎮", "👾"]
+            }
+        ];
+
+        // Бот студенттердің жауаптары
+        const botReplies = [
+            "Сәлем! ИНФБ-24-1 тобы әрқашан бірінші орында! Емтиханға дайындық қалай? 📚",
+            "Ой, бүгін Жадыра Есімқызы сабақты тексерді ма? 🙋‍♀️",
+            "Web-әзірлеу бойынша сұрақтар болса Данагүлге немесе маған жазыңыздар!",
+            "Бүгін сессия комнатасын ақтарып жатырмын, емтихандар тез келе жатыр...",
+            "Python сабағының практикалық жұмысын аяқтағандар бар ма? 🐍",
+            "Бүгін буфетте кім бар? Тез арада тамақтанып алайық 🍕",
+            "Педагогикадан жаңа мақала жазу керек, кім көмектесе алады?",
+            "WorldSkills жарысына дайындығымыз қалай болып жатыр?"
+        ];
+
+        let isMuted = false;
+        let isDeafened = false;
+
+        // Дыбыстық жүйе (Web Audio API)
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'notification') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                } else if (type === 'join') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                }
+            } catch (e) {
+                console.log("Дыбысты іске қосу мүмкін болмады.", e);
+            }
+        }
+
+        function playSecretMelody() {
+            if (isMuted) return;
+            try {
+                initAudio();
+                const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+                let delay = 0;
+                notes.forEach((freq) => {
+                    setTimeout(() => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 0.18);
+                    }, delay);
+                    delay += 120;
+                });
+                showToast("Сырлы әуен ойнатылуда! 🎵");
+            } catch (e) {
+                console.log(e);
+            }
+        }
+
+        // Студенттер картасын құру
+        function renderStudentsGrid(filterQuery = "") {
+            const grid = document.getElementById("students-grid");
+            grid.innerHTML = "";
+
+            const query = filterQuery.toLowerCase().trim();
+
+            studentsDatabase.forEach((student, index) => {
+                if (query && !student.name.toLowerCase().includes(query) && !student.role.toLowerCase().includes(query)) {
+                    return;
+                }
+
+                let statusColor = "bg-discord-green";
+                if (student.status === "idle") statusColor = "bg-discord-yellow";
+                if (student.status === "dnd") statusColor = "bg-discord-red";
+
+                const cardHtml = `
+                    <div class="bg-discord-darker hover:bg-discord-lightDark/80 p-4 rounded-xl border border-zinc-800 hover:border-discord-blurple/50 transition-all duration-200 cursor-pointer shadow-lg transform hover:-translate-y-1 relative group" onclick="openStudentProfile(${index})">
+                        <div class="absolute inset-x-0 top-0 h-2 bg-gradient-to-r ${student.bannerColor} rounded-t-xl"></div>
+                        
+                        <div class="flex items-center gap-4 mt-2">
+                            <div class="relative">
+                                <div class="w-12 h-12 rounded-full ${student.avatarBg} text-white font-bold flex items-center justify-center text-sm shadow-md">
+                                    ${student.initials}
+                                </div>
+                                <div class="absolute bottom-0 right-0 w-3.5 h-3.5 ${statusColor} border-2 border-discord-darker rounded-full"></div>
+                            </div>
+
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1">
+                                    <h4 class="text-white font-bold text-sm truncate group-hover:text-discord-blurple transition-colors">${student.name}</h4>
+                                    <span class="text-xs">${student.badges[0] || ""}</span>
+                                </div>
+                                <p class="text-xs text-discord-textMuted truncate">${student.statusText}</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-between border-t border-zinc-800/60 pt-3 text-xs">
+                            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-semibold ${student.roleColor}">
+                                ${student.role}
+                            </span>
+                            <span class="text-discord-textMuted text-[10px]">Толығырақ <i class="fa-solid fa-chevron-right text-[8px] ml-0.5"></i></span>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML("beforeend", cardHtml);
+            });
+        }
+
+        // Сайдбардағы мүшелер тізімі
+        function renderSidebarMembers() {
+            const container = document.getElementById("members-list-container");
+            container.innerHTML = "";
+
+            studentsDatabase.forEach((student, index) => {
+                let statusColor = "bg-discord-green";
+                if (student.status === "idle") statusColor = "bg-discord-yellow";
+                if (student.status === "dnd") statusColor = "bg-discord-red";
+
+                const rowHtml = `
+                    <div class="flex items-center gap-2 p-1.5 rounded hover:bg-discord-lightDark cursor-pointer group" onclick="openStudentProfile(${index})">
+                        <div class="relative w-8 h-8 rounded-full ${student.avatarBg} flex items-center justify-center font-bold text-white text-xs flex-shrink-0">
+                            ${student.initials}
+                            <div class="absolute bottom-0 right-0 w-2.5 h-2.5 ${statusColor} border-2 border-discord-darker rounded-full"></div>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span class="text-xs font-semibold text-discord-textNormal truncate group-hover:text-white">${student.name}</span>
+                            <span class="text-[9px] text-discord-textMuted truncate">${student.statusText}</span>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML("beforeend", rowHtml);
+            });
+        }
+
+        // Каналдарды ауыстыру логикасы
+        function switchChannel(channelId) {
+            playSound('click');
+            
+            const views = [
+                'view-group-list', 'view-general-info', 'view-mission', 'view-specialties',
+                'view-psychology', 'view-philosophy', 'view-pedagogy', 'view-web-lesson',
+                'view-python-lesson', 'view-interactive-chat', 'view-session-room', 'view-achievements',
+                'view-news', 'view-contacts'
+            ];
+            views.forEach(v => {
+                const el = document.getElementById(v);
+                if (el) el.classList.add('hidden');
+            });
+
+            const activeView = document.getElementById(`view-${channelId}`);
+            if (activeView) activeView.classList.remove('hidden');
+
+            const buttons = document.querySelectorAll('#channels-list button');
+            buttons.forEach(b => {
+                b.classList.remove('active-channel', 'font-semibold', 'text-white', 'bg-discord-lightDark');
+            });
+
+            const currentBtn = document.getElementById(`chan-${channelId}`);
+            if (currentBtn) {
+                currentBtn.classList.add('active-channel', 'font-semibold', 'text-white', 'bg-discord-lightDark');
+            }
+
+            const headerIcon = document.getElementById("header-icon");
+            const headerTitle = document.getElementById("header-title");
+            const headerDesc = document.getElementById("header-desc");
+
+            let iconClass = "fa-hashtag";
+            let titleText = `${channelId}`;
+            let descText = "";
+
+            if (channelId === 'group-list') {
+                iconClass = "fa-hashtag";
+                titleText = "💻-инфб-24-1-тобы";
+                descText = "ИНФБ-24-1 тобының студенттерінің тізімі";
+                renderStudentsGrid();
+            } else if (channelId === 'general-info') {
+                iconClass = "fa-circle-info";
+                titleText = "жалпы-мәлімет";
+                descText = "Колледж туралы жалпы мәліметтер";
+            } else if (channelId === 'mission') {
+                iconClass = "fa-compass";
+                titleText = "миссия-пайым";
+                descText = "Колледждің мақсаты мен болашақ пайымы";
+            } else if (channelId === 'specialties') {
+                iconClass = "fa-graduation-cap";
+                titleText = "мамандықтар";
+                descText = "Оқытылатын негізгі пәндер мен бағыттар";
+            } else if (channelId === 'psychology') {
+                iconClass = "fa-book-open";
+                titleText = "🧠-психология";
+                descText = "Тұлғалық психология және қарым-қатынас мәдениеті";
+            } else if (channelId === 'philosophy') {
+                iconClass = "fa-brain";
+                titleText = "💭-философия";
+                descText = "Философиялық көзқарас пен даму логикасы";
+            } else if (channelId === 'pedagogy') {
+                iconClass = "fa-chalkboard-user";
+                titleText = "🏫-педагогика";
+                descText = "Тәрбие мен білім беру теориясы және әдістемелері";
+            } else if (channelId === 'web-lesson') {
+                iconClass = "fa-globe";
+                titleText = "🌐-web-әзірлеу";
+                descText = "Frontend және Backend әзірлеу технологиялары";
+            } else if (channelId === 'python-lesson') {
+                iconClass = "fa-brands fa-python";
+                titleText = "🐍-python-сабағы";
+                descText = "Python-да бағдарламалау алгоритмдері";
+            } else if (channelId === 'interactive-chat') {
+                iconClass = "fa-message";
+                titleText = "💬-чат-бөлмесі";
+                descText = "Студенттермен онлайн пікірталас алаңы";
+                setTimeout(scrollToChatBottom, 50);
+            } else if (channelId === 'session-room') {
+                iconClass = "fa-receipt";
+                titleText = "📝-сессия-комнатасы";
+                descText = "Бақылау жұмыстары, сынақтар мен емтихандар тізімі";
+            } else if (channelId === 'achievements') {
+                iconClass = "fa-trophy";
+                titleText = "🏆-жетістіктер";
+                descText = "Колледждің үздік табыстары";
+            } else if (channelId === 'news') {
+                iconClass = "fa-newspaper";
+                titleText = "жаңалықтар";
+                descText = "Соңғы оқиғалар мен шұғыл хабарландырулар";
+            } else if (channelId === 'contacts') {
+                iconClass = "fa-location-dot";
+                titleText = "мекенжай-карта";
+                descText = "Байланыс телефондары, мекенжайы";
+            }
+
+            headerIcon.className = `fa-solid ${iconClass} text-lg text-discord-textMuted`;
+            headerTitle.textContent = titleText;
+            headerDesc.textContent = descText;
+
+            if (channelId === 'group-list' || channelId === 'interactive-chat' || channelId === 'session-room') {
+                document.getElementById('server-pill-1').className = "absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-white rounded-r-full transition-all duration-300 origin-left scale-100";
+                document.getElementById('server-pill-2').className = "absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 bg-white rounded-r-full transition-all duration-300 origin-left scale-100";
+            } else {
+                document.getElementById('server-pill-1').className = "absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 bg-white rounded-r-full transition-all duration-300 origin-left scale-100";
+                document.getElementById('server-pill-2').className = "absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-white rounded-r-full transition-all duration-300 origin-left scale-100";
+            }
+        }
+
+        // Іздеу жолағы сүзгісі
+        function searchFilter(val) {
+            const currentView = document.querySelector('[id^="view-"]:not(.hidden)').id;
+            if (currentView === "view-group-list") {
+                renderStudentsGrid(val);
+            }
+        }
+
+        // Чатқа жаңа хабарлама жіберу
+        function handleSendMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = "";
+            playSound('click');
+
+            const msgHtml = `
+                <div class="flex items-start gap-4 hover:bg-[#2e3035] p-1.5 rounded transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-discord-blurple flex items-center justify-center text-white font-bold select-none flex-shrink-0">
+                        ҚО
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-white font-semibold text-sm hover:underline cursor-pointer" onclick="showSelfUserProfile()">Сіз (Қонақ)</span>
+                            <span class="bg-gray-600 text-[9px] font-bold text-white px-1 py-0.2 rounded uppercase">Қонақ</span>
+                            <span class="text-[10px] text-discord-textMuted">Қазір ғана</span>
+                        </div>
+                        <p class="text-sm mt-1 text-[#e3e5e8] leading-relaxed">
+                            ${escapeHTML(text)}
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            const chatBox = document.getElementById("chat-messages-box");
+            chatBox.insertAdjacentHTML("beforeend", msgHtml);
+            scrollToChatBottom();
+
+            // 1.5 секундтан кейін басқа бір студенттің жауап беруін модельдеу
+            const delay = 1000 + Math.random() * 1500;
+            setTimeout(() => {
+                simulateClassmateResponse();
+            }, delay);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        function scrollToChatBottom() {
+            const chatBox = document.getElementById("chat-messages-box");
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Сабақтас студенттің жауап беруі
+        function simulateClassmateResponse() {
+            const randomIndex = Math.floor(Math.random() * studentsDatabase.length);
+            const student = studentsDatabase[randomIndex];
+            
+            const phrase = botReplies[Math.floor(Math.random() * botReplies.length)];
+
+            playSound('notification');
+
+            const classmateHtml = `
+                <div class="flex items-start gap-4 hover:bg-[#2e3035] p-1.5 rounded transition-colors group">
+                    <div class="w-10 h-10 rounded-full ${student.avatarBg} flex items-center justify-center text-white font-bold select-none flex-shrink-0 cursor-pointer" onclick="openStudentProfile(${randomIndex})">
+                        ${student.initials}
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-white font-semibold text-sm hover:underline cursor-pointer" onclick="openStudentProfile(${randomIndex})">${student.name}</span>
+                            <span class="px-1 py-0.2 rounded text-[8px] font-bold uppercase ${student.roleColor}">${student.role}</span>
+                            <span class="text-[10px] text-discord-textMuted">Қазір ғана</span>
+                        </div>
+                        <p class="text-sm mt-1 text-discord-textNormal leading-relaxed">
+                            ${phrase}
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            const chatBox = document.getElementById("chat-messages-box");
+            chatBox.insertAdjacentHTML("beforeend", classmateHtml);
+            scrollToChatBottom();
+        }
+
+        // Профиль терезесін ашу
+        function openStudentProfile(index) {
+            playSound('join');
+            const s = studentsDatabase[index];
+            if (!s) return;
+
+            document.getElementById("modal-name").textContent = s.name;
+            document.getElementById("modal-avatar").textContent = s.initials;
+            document.getElementById("modal-avatar").className = `w-20 h-20 rounded-full border-[6px] border-[#18191c] ${s.avatarBg} text-white font-extrabold flex items-center justify-center text-2xl`;
+            document.getElementById("modal-banner").className = `h-16 w-full relative bg-gradient-to-r ${s.bannerColor}`;
+            document.getElementById("modal-bio").textContent = s.bio;
+
+            const badgesBox = document.getElementById("modal-badges");
+            badgesBox.innerHTML = "";
+            s.badges.forEach(badge => {
+                const bSpan = `<span class="text-sm cursor-help">${badge}</span>`;
+                badgesBox.insertAdjacentHTML("beforeend", bSpan);
+            });
+
+            const rolesBox = document.getElementById("modal-roles");
+            rolesBox.innerHTML = `
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${s.roleColor}">
+                    ${s.role}
+                </span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#2f3136] text-[#b9bbbe]">
+                    ${s.roleLabel}
+                </span>
+            `;
+
+            let statusClass = "bg-discord-green";
+            if (s.status === "idle") statusClass = "bg-discord-yellow";
+            if (s.status === "dnd") statusClass = "bg-discord-red";
+            document.getElementById("modal-status-dot").className = `absolute bottom-1 right-1 w-5 h-5 ${statusClass} border-[4px] border-[#18191c] rounded-full`;
+
+            const modal = document.getElementById("profile-modal");
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                document.getElementById("modal-card").classList.remove("scale-95");
+                document.getElementById("modal-card").classList.add("scale-100");
+            }, 10);
+        }
+
+        function showProfileByName(name) {
+            const index = studentsDatabase.findIndex(s => s.name === name);
+            if (index !== -1) {
+                openStudentProfile(index);
+            }
+        }
+
+        // Оқытушылар профилін ашу
+        function showMentorProfile(name, role) {
+            playSound('join');
+            document.getElementById("modal-name").textContent = name;
+            document.getElementById("modal-avatar").textContent = name.substring(0, 2).toUpperCase();
+            document.getElementById("modal-avatar").className = `w-20 h-20 rounded-full border-[6px] border-[#18191c] bg-purple-600 text-white font-extrabold flex items-center justify-center text-2xl`;
+            document.getElementById("modal-banner").className = `h-16 w-full relative bg-gradient-to-r from-purple-700 to-indigo-800`;
+            
+            if (name.includes("Жадыра")) {
+                document.getElementById("modal-bio").textContent = "ИНФБ-24-1 тобының білікті де қамқор кураторы. Топтық даму мен тәрбие жұмыстарының тірегі.";
+            } else {
+                document.getElementById("modal-bio").textContent = "Колледждегі арнайы пәндер оқытушысы. Студенттердің техникалық саладағы білімдерін шыңдайды.";
+            }
+
+            document.getElementById("modal-badges").innerHTML = `<span class="text-sm">🛡️</span><span class="text-sm">⭐</span>`;
+            document.getElementById("modal-roles").innerHTML = `
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-600/20 text-purple-400 border border-purple-400/20">
+                    ${role}
+                </span>
+            `;
+            document.getElementById("modal-status-dot").className = "absolute bottom-1 right-1 w-5 h-5 bg-discord-green border-[4px] border-[#18191c] rounded-full";
+
+            document.getElementById("profile-modal").classList.remove("hidden");
+        }
+
+        function showSelfUserProfile() {
+            playSound('join');
+            document.getElementById("modal-name").textContent = "Сіз (Қонақ)";
+            document.getElementById("modal-avatar").textContent = "ҚО";
+            document.getElementById("modal-avatar").className = `w-20 h-20 rounded-full border-[6px] border-[#18191c] bg-discord-blurple text-white font-extrabold flex items-center justify-center text-2xl`;
+            document.getElementById("modal-banner").className = `h-16 w-full relative bg-gradient-to-r from-indigo-600 to-blue-500`;
+            document.getElementById("modal-bio").textContent = "Бұл — сіздің виртуалды қонақ профиліңіз. ИНФБ-24-1 тобының белсенді бақылаушысы.";
+            
+            document.getElementById("modal-badges").innerHTML = `<span class="text-sm">💬</span>`;
+            document.getElementById("modal-roles").innerHTML = `
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-discord-blurple/20 text-discord-blurple border border-discord-blurple/30">
+                    Ақпарат алушы
+                </span>
+            `;
+            document.getElementById("modal-status-dot").className = "absolute bottom-1 right-1 w-5 h-5 bg-discord-green border-[4px] border-[#18191c] rounded-full";
+
+            document.getElementById("profile-modal").classList.remove("hidden");
+        }
+
+        function closeModal(e) {
+            document.getElementById("modal-card").classList.remove("scale-100");
+            document.getElementById("modal-card").classList.add("scale-95");
+            setTimeout(() => {
+                document.getElementById("profile-modal").classList.add("hidden");
+            }, 100);
+        }
+
+        function showHelpModal() {
+            playSound('click');
+            document.getElementById("help-modal").classList.remove("hidden");
+        }
+
+        function closeHelpModal() {
+            document.getElementById("help-modal").classList.add("hidden");
+        }
+
+        function insertEmoji(emoji) {
+            const input = document.getElementById("chat-input");
+            input.value += emoji;
+            input.focus();
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById("sound-toast");
+            const msg = document.getElementById("sound-toast-msg");
+            msg.textContent = text;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+            setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3000);
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const btn = document.getElementById("mute-btn");
+            if (isMuted) {
+                btn.innerHTML = `<i class="fa-solid fa-microphone-slash text-xs text-discord-red"></i>`;
+                showToast("Дыбыссыз режим қосылды");
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-microphone text-xs"></i>`;
+                showToast("Микрофон белсенді");
+            }
+        }
+
+        function toggleDeafen() {
+            isDeafened = !isDeafened;
+            const btn = document.getElementById("deafen-btn");
+            if (isDeafened) {
+                btn.innerHTML = `<i class="fa-solid fa-ear-deaf text-xs text-discord-red"></i>`;
+                isMuted = true;
+                document.getElementById("mute-btn").innerHTML = `<i class="fa-solid fa-microphone-slash text-xs text-discord-red"></i>`;
+                showToast("Құлаққап өшірілді");
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-headphones text-xs"></i>`;
+                isMuted = false;
+                document.getElementById("mute-btn").innerHTML = `<i class="fa-solid fa-microphone text-xs"></i>`;
+                showToast("Құлаққап іске қосылды");
+            }
+        }
+
+        function toggleServerInfoMenu() {
+            playSound('click');
+            showToast("Қарағанды «Bolashaq» жоғарғы колледжінің ресми порталы.");
+        }
+
+        // Қосымша жүктеу
+        window.onload = function () {
+            renderStudentsGrid();
+            renderSidebarMembers();
+            
+            setTimeout(() => {
+                showToast("Қош келдіңіз! ИНФБ-24-1 тобының тізімі мен жаңа сабақ арналары сәтті дайын болды.");
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
